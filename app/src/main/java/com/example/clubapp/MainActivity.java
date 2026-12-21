@@ -65,6 +65,15 @@ public class MainActivity extends AppCompatActivity {
         findViewById(R.id.iv_profile_icon).setOnClickListener(v ->
                 startActivity(new Intent(this, PerfilActivity.class))
         );
+
+        AppState.getInstance().load(success -> {
+            if (!success) {
+                Toast.makeText(this, R.string.error_loading_registrations, Toast.LENGTH_LONG).show();
+            }
+            refreshRegistrationsList();
+            syncEventButtonState(eventButton1, SOURCE_EVENT_1);
+            syncEventButtonState(eventButton2, SOURCE_EVENT_2);
+        });
     }
 
     @Override
