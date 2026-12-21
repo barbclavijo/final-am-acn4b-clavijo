@@ -7,9 +7,11 @@ public class Socio {
     private String email;
     private String telefono;
     private String numeroSocio;
+    private String categoria;
+    private String vencimiento;
+    private String estado;
 
     public Socio() {
-        // Firestore necesita un constructor vacío
     }
 
     public String getNombre() { return nombre; }
@@ -26,4 +28,14 @@ public class Socio {
 
     public String getNumeroSocio() { return numeroSocio; }
     public void setNumeroSocio(String numeroSocio) { this.numeroSocio = numeroSocio; }
+
+    public String getCategoria() { return categoria; }
+    public void setCategoria(String categoria) { this.categoria = categoria; }
+
+    public String getVencimiento() { return vencimiento; }
+    public void setVencimiento(String vencimiento) { this.vencimiento = vencimiento; }
+
+    public String getEstado() { return estado; }
+    public void setEstado(String estado) { this.estado = estado; }
 }
+

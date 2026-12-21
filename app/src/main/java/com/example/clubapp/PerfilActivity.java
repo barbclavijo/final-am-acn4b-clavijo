@@ -25,8 +25,11 @@ public class PerfilActivity extends AppCompatActivity {
     private TextView tvProfileDni;
     private TextView tvProfileEmail;
     private TextView tvProfilePhone;
-
     private Socio currentSocio;
+    private TextView tvProfileStatus;
+    private TextView tvMembershipCategory;
+    private TextView tvMembershipExpiry;
+    private TextView tvMembershipStatus;
 
     private final ActivityResultLauncher<String> pickImageLauncher =
             registerForActivityResult(new ActivityResultContracts.GetContent(), uri -> {
@@ -56,6 +59,10 @@ public class PerfilActivity extends AppCompatActivity {
         tvProfileDni = findViewById(R.id.tv_profile_dni);
         tvProfileEmail = findViewById(R.id.tv_profile_email);
         tvProfilePhone = findViewById(R.id.tv_profile_phone);
+        tvProfileStatus = findViewById(R.id.tv_profile_status);
+        tvMembershipCategory = findViewById(R.id.tv_membership_category);
+        tvMembershipExpiry = findViewById(R.id.tv_membership_expiry);
+        tvMembershipStatus = findViewById(R.id.tv_membership_status);
         loadSocio();
 
         ivProfilePhoto.setOnClickListener(v -> pickImageLauncher.launch("image/*"));
@@ -111,6 +118,10 @@ public class PerfilActivity extends AppCompatActivity {
         tvProfileDni.setText(socio.getDni());
         tvProfileEmail.setText(socio.getEmail());
         tvProfilePhone.setText(socio.getTelefono());
+        tvMembershipCategory.setText(orDash(socio.getCategoria()));
+        tvMembershipExpiry.setText(orDash(socio.getVencimiento()));
+        tvMembershipStatus.setText(orDash(socio.getEstado()));
+        tvProfileStatus.setText(getString(R.string.profile_status_format, orDash(socio.getEstado())));
     }
 
     private void onImagePicked(Uri uri) {
@@ -149,5 +160,9 @@ public class PerfilActivity extends AppCompatActivity {
         intent.putExtra(EditarPerfilActivity.EXTRA_DNI, currentSocio.getDni());
         intent.putExtra(EditarPerfilActivity.EXTRA_TELEFONO, currentSocio.getTelefono());
         editProfileLauncher.launch(intent);
+    }
+
+    private String orDash(String value) {
+        return (value == null || value.isEmpty()) ? getString(R.string.placeholder_dash) : value;
     }
 }

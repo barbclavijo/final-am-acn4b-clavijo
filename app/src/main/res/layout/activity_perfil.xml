@@ -91,6 +91,7 @@
                     android:textSize="@dimen/text_body" />
 
                 <TextView
+                    android:id="@+id/tv_profile_status"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
@@ -99,7 +100,7 @@
                     android:paddingEnd="@dimen/spacing_small"
                     android:paddingTop="4dp"
                     android:paddingBottom="4dp"
-                    android:text="@string/profile_status"
+                    android:text="@string/placeholder_dash"
                     android:textColor="@color/accent_darker"
                     android:textSize="12sp" />
             </LinearLayout>
@@ -159,9 +160,10 @@
                         android:textStyle="bold" />
 
                     <TextView
+                        android:id="@+id/tv_membership_category"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/membership_category_value"
+                        android:text="@string/placeholder_dash"
                         android:textColor="@color/white"
                         android:textSize="@dimen/text_subtitle"
                         android:textStyle="bold"
@@ -187,15 +189,17 @@
                                 android:textSize="12sp" />
 
                             <TextView
+                                android:id="@+id/tv_membership_expiry"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="@string/membership_expiry_date"
+                                android:text="@string/placeholder_dash"
                                 android:textColor="@color/white"
                                 android:textSize="@dimen/text_body"
                                 android:textStyle="bold" />
                         </LinearLayout>
 
                         <TextView
+                            android:id="@+id/tv_membership_status"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:background="@color/white"
@@ -203,7 +207,7 @@
                             android:paddingEnd="@dimen/spacing_small"
                             android:paddingTop="4dp"
                             android:paddingBottom="4dp"
-                            android:text="@string/membership_status_valid"
+                            android:text="@string/placeholder_dash"
                             android:textColor="@color/accent_darker"
                             android:textSize="12sp"
                             android:textStyle="bold" />

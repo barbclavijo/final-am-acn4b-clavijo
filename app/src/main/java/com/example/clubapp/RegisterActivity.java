@@ -104,6 +104,9 @@ public class RegisterActivity extends AppCompatActivity {
         socio.setTelefono(phone);
         socio.setEmail(email);
         socio.setNumeroSocio(generateMemberNumber());
+        socio.setCategoria("Socio Pleno");
+        socio.setVencimiento("31/12/2026");
+        socio.setEstado("Vigente");
 
         FirebaseFirestore.getInstance()
                 .collection("socios")
