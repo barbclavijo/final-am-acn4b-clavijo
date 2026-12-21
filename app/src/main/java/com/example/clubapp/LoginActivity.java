@@ -65,7 +65,7 @@ public class LoginActivity extends AppCompatActivity {
         findViewById(R.id.tv_forgot_password).setOnClickListener(v -> onForgotPasswordClick());
 
         findViewById(R.id.tv_new_member).setOnClickListener(v ->
-                Toast.makeText(this, R.string.nav_coming_soon, Toast.LENGTH_SHORT).show()
+                startActivity(new Intent(this, RegisterActivity.class))
         );
     }
 
