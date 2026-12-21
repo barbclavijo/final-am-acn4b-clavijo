@@ -58,4 +58,9 @@ public class AppState {
     public void removeRegistration(String sourceId) {
         registrations.removeIf(r -> r.sourceId.equals(sourceId));
     }
+
+    public void clear() {
+        registrations.clear();
+        ticketCounter = 0;
+    }
 }

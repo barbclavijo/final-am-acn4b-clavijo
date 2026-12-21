@@ -114,6 +114,7 @@ public class PerfilActivity extends AppCompatActivity {
     }
 
     private void onLogoutClick() {
+        AppState.getInstance().clear();
         FirebaseAuth.getInstance().signOut();
         getSharedPreferences(LoginActivity.PREFS_NAME, MODE_PRIVATE)
                 .edit()
