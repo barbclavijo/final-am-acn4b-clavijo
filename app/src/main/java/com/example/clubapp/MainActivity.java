@@ -24,6 +24,7 @@ public class MainActivity extends AppCompatActivity {
     private ImageView ivMemberPhoto;
     private TextView tvMemberName;
     private TextView tvMemberNumber;
+    private String memberUid;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -32,8 +33,7 @@ public class MainActivity extends AppCompatActivity {
 
         tvMemberName = findViewById(R.id.tv_member_name);
         tvMemberNumber = findViewById(R.id.tv_member_number);
-        loadSocio(getIntent().getStringExtra(LoginActivity.EXTRA_MEMBER_UID));
-
+        memberUid = getIntent().getStringExtra(LoginActivity.EXTRA_MEMBER_UID);
         containerRegistrations = findViewById(R.id.container_registrations);
         tvEmptyState = findViewById(R.id.tv_empty_state);
         ivMemberPhoto = findViewById(R.id.iv_member_photo);
@@ -83,6 +83,7 @@ public class MainActivity extends AppCompatActivity {
         syncEventButtonState(eventButton1, SOURCE_EVENT_1);
         syncEventButtonState(eventButton2, SOURCE_EVENT_2);
         ProfilePhoto.applyTo(this, ivMemberPhoto);
+        loadSocio(memberUid);
     }
 
     private void onJoinEventClick(String sourceId, Button button, String name, String detail) {

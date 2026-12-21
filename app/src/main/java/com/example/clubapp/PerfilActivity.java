@@ -26,8 +26,21 @@ public class PerfilActivity extends AppCompatActivity {
     private TextView tvProfileEmail;
     private TextView tvProfilePhone;
 
+    private Socio currentSocio;
+
     private final ActivityResultLauncher<String> pickImageLauncher =
-            registerForActivityResult(new ActivityResultContracts.GetContent(), this::onImagePicked);
+            registerForActivityResult(new ActivityResultContracts.GetContent(), uri -> {
+                if (uri != null) {
+                    onImagePicked(uri);
+                }
+            });
+
+    private final ActivityResultLauncher<Intent> editProfileLauncher =
+            registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
+                if (result.getResultCode() == RESULT_OK) {
+                    loadSocio();
+                }
+            });
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -49,9 +62,7 @@ public class PerfilActivity extends AppCompatActivity {
         findViewById(R.id.tv_change_photo).setOnClickListener(v -> pickImageLauncher.launch("image/*"));
 
         TextView editData = findViewById(R.id.tv_edit_data);
-        editData.setOnClickListener(v ->
-                Toast.makeText(this, R.string.nav_coming_soon, Toast.LENGTH_SHORT).show()
-        );
+        editData.setOnClickListener(v -> onEditDataClick());
 
         Button logoutButton = findViewById(R.id.btn_logout);
         logoutButton.setOnClickListener(v -> onLogoutClick());
@@ -93,6 +104,7 @@ public class PerfilActivity extends AppCompatActivity {
     }
 
     private void showSocio(Socio socio) {
+        currentSocio = socio;
         tvProfileName.setText(socio.getNombre());
         tvProfileMemberNumber.setText(getString(R.string.member_number_format, socio.getNumeroSocio()));
         tvProfileFullName.setText(socio.getNombre());
@@ -125,5 +137,17 @@ public class PerfilActivity extends AppCompatActivity {
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         startActivity(intent);
         finish();
+    }
+
+    private void onEditDataClick() {
+        if (currentSocio == null) {
+            Toast.makeText(this, R.string.error_loading_profile, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        Intent intent = new Intent(this, EditarPerfilActivity.class);
+        intent.putExtra(EditarPerfilActivity.EXTRA_NOMBRE, currentSocio.getNombre());
+        intent.putExtra(EditarPerfilActivity.EXTRA_DNI, currentSocio.getDni());
+        intent.putExtra(EditarPerfilActivity.EXTRA_TELEFONO, currentSocio.getTelefono());
+        editProfileLauncher.launch(intent);
     }
 }
