@@ -8,6 +8,8 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.ImageView;
 import androidx.appcompat.app.AppCompatActivity;
+import android.widget.Toast;
+import com.google.firebase.firestore.FirebaseFirestore;
 
 import java.util.List;
 
@@ -20,17 +22,17 @@ public class MainActivity extends AppCompatActivity {
     private Button eventButton1;
     private Button eventButton2;
     private ImageView ivMemberPhoto;
+    private TextView tvMemberName;
+    private TextView tvMemberNumber;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        TextView tvMemberName = findViewById(R.id.tv_member_name);
-        String memberNameFromLogin = getIntent().getStringExtra(LoginActivity.EXTRA_MEMBER_NAME);
-        if (memberNameFromLogin != null) {
-            tvMemberName.setText(memberNameFromLogin);
-        }
+        tvMemberName = findViewById(R.id.tv_member_name);
+        tvMemberNumber = findViewById(R.id.tv_member_number);
+        loadSocio(getIntent().getStringExtra(LoginActivity.EXTRA_MEMBER_UID));
 
         containerRegistrations = findViewById(R.id.container_registrations);
         tvEmptyState = findViewById(R.id.tv_empty_state);
@@ -169,5 +171,28 @@ public class MainActivity extends AppCompatActivity {
         } else {
             tvEmptyState.setVisibility(View.GONE);
         }
+    }
+
+    private void loadSocio(String uid) {
+        if (uid == null) {
+            return;
+        }
+
+        FirebaseFirestore.getInstance()
+                .collection("socios")
+                .document(uid)
+                .get()
+                .addOnSuccessListener(document -> {
+                    Socio socio = document.toObject(Socio.class);
+                    if (socio == null) {
+                        Toast.makeText(this, R.string.error_socio_not_found, Toast.LENGTH_LONG).show();
+                        return;
+                    }
+                    tvMemberName.setText(socio.getNombre());
+                    tvMemberNumber.setText(getString(R.string.member_number_format, socio.getNumeroSocio()));
+                })
+                .addOnFailureListener(e ->
+                        Toast.makeText(this, R.string.error_loading_profile, Toast.LENGTH_LONG).show()
+                );
     }
 }

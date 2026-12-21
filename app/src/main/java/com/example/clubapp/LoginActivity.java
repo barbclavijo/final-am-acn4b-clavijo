@@ -19,14 +19,10 @@ import com.google.firebase.auth.FirebaseUser;
 
 public class LoginActivity extends AppCompatActivity {
 
-    public static final String EXTRA_MEMBER_NAME = "extra_member_name";
+    public static final String EXTRA_MEMBER_UID = "extra_member_uid";
     public static final String EXTRA_MEMBER_EMAIL = "extra_member_email";
-
     public static final String PREFS_NAME = "club_prefs";
     public static final String PREF_REMEMBER_SESSION = "remember_session";
-
-    private static final String DEFAULT_MEMBER_NAME = "Mariano Benítez";
-
     private FirebaseAuth mAuth;
 
     private EditText etEmail;
@@ -142,13 +138,8 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     private void goToHome(FirebaseUser user) {
-        String name = user.getDisplayName();
-        if (name == null || name.isEmpty()) {
-            name = DEFAULT_MEMBER_NAME;
-        }
-
         Intent intent = new Intent(LoginActivity.this, MainActivity.class);
-        intent.putExtra(EXTRA_MEMBER_NAME, name);
+        intent.putExtra(EXTRA_MEMBER_UID, user.getUid());
         intent.putExtra(EXTRA_MEMBER_EMAIL, user.getEmail());
         startActivity(intent);
         finish();

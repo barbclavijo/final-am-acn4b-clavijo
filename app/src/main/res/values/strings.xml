@@ -2,8 +2,6 @@
     <string name="app_name">ClubApp</string>
     <string name="club_subtitle">Club Deportivo</string>
     <string name="member_label">Socio Activo</string>
-    <string name="member_number">N° 4820</string>
-    <string name="member_name">Mariano Benítez</string>
     <string name="section_activities">Mis Actividades</string>
     <string name="activity1_name">Fútbol +30</string>
     <string name="activity1_time">Martes y Jueves 20:00 hs</string>
@@ -85,9 +83,6 @@
     <string name="label_dni">DNI</string>
     <string name="label_profile_email">Correo electrónico</string>
     <string name="label_phone">Teléfono</string>
-    <string name="member_dni">32.456.789</string>
-    <string name="member_email">mariano@clubdeportivo.com</string>
-    <string name="member_phone">+54 9 11 2345-6789</string>
     <string name="btn_logout">Cerrar sesión</string>
     <string name="change_photo">Cambiar foto</string>
     <string name="photo_updated">Foto de perfil actualizada</string>
@@ -97,4 +92,9 @@
     <string name="events_offline">Sin conexión: mostrando los últimos eventos disponibles</string>
     <string name="error_loading_events">No pudimos cargar los eventos</string>
     <string name="btn_retry">Reintentar</string>
+    <string name="placeholder_dash">—</string>
+    <string name="member_number_format">N° %1$s</string>
+    <string name="error_socio_not_found">No encontramos tus datos de socio</string>
+    <string name="error_loading_profile">No se pudieron cargar tus datos</string>
+    <string name="profile_photo_description">Foto de perfil</string>
 </resources>

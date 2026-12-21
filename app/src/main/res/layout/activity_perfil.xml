@@ -54,6 +54,7 @@
                         android:layout_gravity="center"
                         android:scaleType="centerCrop"
                         android:src="@drawable/member_photo"
+                        android:contentDescription="@string/profile_photo_description" />
                         android:contentDescription="@string/member_name" />
 
                     <View
@@ -73,19 +74,22 @@
                     android:textSize="@dimen/text_body"
                     android:clickable="true"
                     android:focusable="true" />
+
                 <TextView
+                    android:id="@+id/tv_profile_name"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/spacing_small"
-                    android:text="@string/member_name"
+                    android:text="@string/placeholder_dash"
                     android:textColor="@color/text_primary"
                     android:textSize="@dimen/text_title"
                     android:textStyle="bold" />
 
                 <TextView
+                    android:id="@+id/tv_profile_member_number"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/member_number"
+                    android:text="@string/placeholder_dash"
                     android:textColor="@color/text_secondary"
                     android:textSize="@dimen/text_body" />
 
@@ -262,9 +266,10 @@
                         android:textSize="12sp" />
 
                     <TextView
+                        android:id="@+id/tv_profile_full_name"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/member_name"
+                        android:text="@string/placeholder_dash"
                         android:textColor="@color/text_primary"
                         android:textSize="@dimen/text_body" />
                 </LinearLayout>
@@ -285,9 +290,10 @@
                         android:textSize="12sp" />
 
                     <TextView
+                        android:id="@+id/tv_profile_dni"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/member_dni"
+                        android:text="@string/placeholder_dash"
                         android:textColor="@color/text_primary"
                         android:textSize="@dimen/text_body" />
                 </LinearLayout>
@@ -308,9 +314,10 @@
                         android:textSize="12sp" />
 
                     <TextView
+                        android:id="@+id/tv_profile_email"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/member_email"
+                        android:text="@string/placeholder_dash"
                         android:textColor="@color/text_primary"
                         android:textSize="@dimen/text_body" />
                 </LinearLayout>
@@ -330,9 +337,10 @@
                         android:textSize="12sp" />
 
                     <TextView
+                        android:id="@+id/tv_profile_phone"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/member_phone"
+                        android:text="@string/placeholder_dash"
                         android:textColor="@color/text_primary"
                         android:textSize="@dimen/text_body" />
                 </LinearLayout>
