@@ -97,4 +97,20 @@
     <string name="error_socio_not_found">No encontramos tus datos de socio</string>
     <string name="error_loading_profile">No se pudieron cargar tus datos</string>
     <string name="profile_photo_description">Foto de perfil</string>
+    <string name="register_title">Crear cuenta</string>
+    <string name="register_subtitle">Asociate al club</string>
+    <string name="hint_full_name">Nombre y apellido</string>
+    <string name="hint_dni">DNI</string>
+    <string name="hint_phone">Teléfono</string>
+    <string name="hint_password_confirm">Repetí tu contraseña</string>
+    <string name="btn_register">Crear cuenta</string>
+    <string name="creating_account">Creando cuenta...</string>
+    <string name="back_to_login">¿Ya tenés cuenta? Iniciá sesión</string>
+    <string name="error_empty_register">Completá todos los campos</string>
+    <string name="error_password_short">La contraseña debe tener al menos 6 caracteres</string>
+    <string name="error_password_mismatch">Las contraseñas no coinciden</string>
+    <string name="error_email_in_use">Ya existe una cuenta con ese email</string>
+    <string name="error_register">No se pudo crear la cuenta</string>
+    <string name="error_save_member">Se creó la cuenta, pero no se pudieron guardar tus datos</string>
+    <string name="register_success">¡Bienvenido al club!</string>
 </resources>
