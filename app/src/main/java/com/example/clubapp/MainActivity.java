@@ -90,6 +90,7 @@ public class MainActivity extends AppCompatActivity {
         AppState.getInstance().addRegistration(sourceId, name, detail);
         refreshRegistrationsList();
         markButtonAsJoined(button);
+        Toast.makeText(this, getString(R.string.toast_joined, name), Toast.LENGTH_SHORT).show();
     }
 
     private void refreshRegistrationsList() {
@@ -102,7 +103,7 @@ public class MainActivity extends AppCompatActivity {
         updateEmptyState();
     }
 
-    private View buildRegistrationCard(AppState.Registration registration) {
+    public View buildRegistrationCard(AppState.Registration registration) {
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setPadding(32, 24, 32, 24);
@@ -137,6 +138,8 @@ public class MainActivity extends AppCompatActivity {
             AppState.getInstance().removeRegistration(registration.sourceId);
             refreshRegistrationsList();
             reactivateIfLocalButton(registration.sourceId);
+            Toast.makeText(this, getString(R.string.toast_cancelled, registration.name),
+                    Toast.LENGTH_SHORT).show();
         });
 
         card.addView(nameTextView);
@@ -146,7 +149,6 @@ public class MainActivity extends AppCompatActivity {
 
         return card;
     }
-
     private void reactivateIfLocalButton(String sourceId) {
         if (SOURCE_EVENT_1.equals(sourceId)) {
             resetButton(eventButton1);

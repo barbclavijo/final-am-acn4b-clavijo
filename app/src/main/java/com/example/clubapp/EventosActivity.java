@@ -13,6 +13,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
+import android.widget.Toast;
 
 import com.bumptech.glide.Glide;
 
@@ -175,6 +176,7 @@ public class EventosActivity extends AppCompatActivity {
         joinButton.setOnClickListener(v -> {
             AppState.getInstance().addRegistration(event.getId(), event.getName(), detail);
             markButtonAsJoined(joinButton);
+            Toast.makeText(this, getString(R.string.toast_joined, event.getName()), Toast.LENGTH_SHORT).show();
         });
         syncButtonState(joinButton, event.getId());
     }

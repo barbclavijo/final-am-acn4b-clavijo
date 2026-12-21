@@ -10,6 +10,7 @@ import android.widget.EditText;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
+import android.widget.Toast;
 
 public class ActividadesActivity extends AppCompatActivity {
 
@@ -109,6 +110,7 @@ public class ActividadesActivity extends AppCompatActivity {
         button.setOnClickListener(v -> {
             AppState.getInstance().addRegistration(sourceId, name, detail);
             markButtonAsReserved(button);
+            Toast.makeText(this, getString(R.string.toast_reserved, name), Toast.LENGTH_SHORT).show();
         });
         return button;
     }

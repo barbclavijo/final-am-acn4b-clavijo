@@ -121,4 +121,7 @@
     <string name="profile_updated">Datos actualizados</string>
     <string name="error_saving_profile">No se pudieron guardar los cambios</string>
     <string name="profile_status_format">Membresía %1$s</string>
+    <string name="toast_reserved">Reservaste %1$s</string>
+    <string name="toast_joined">Te anotaste a %1$s</string>
+    <string name="toast_cancelled">Cancelaste tu inscripción a %1$s</string>
 </resources>
